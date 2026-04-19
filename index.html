@@ -1834,7 +1834,7 @@ function generateCustomerFile(){
     .then(r=>r.text())
     .then(html=>{
       const configStr=JSON.stringify(savedCfg);
-      const out=html.replace('window.STORE_CONFIG = {"apiKey":"AIzaSyCp8yqnWJ2UNcEjpQsX3Rv0cWpzN_KjCMc","authDomain":"shopix-b371d.firebaseapp.com","projectId":"shopix-b371d","storageBucket":"shopix-b371d.firebasestorage.app","messagingSenderId":"319129864766","appId":"1:319129864766:web:dcd305ee41ef095da69f6f"}; // injected',`window.STORE_CONFIG = ${configStr}; // injected`);
+      const out=html.replace('window.STORE_CONFIG = null; // يُملأ تلقائياً',`window.STORE_CONFIG = ${configStr}; // injected`);
       const blob=new Blob([out],{type:'text/html;charset=utf-8'});
       const url=URL.createObjectURL(blob);
       const a=document.createElement('a');a.href=url;a.download='index.html';a.click();
